@@ -55,9 +55,9 @@ Explanation: You are given the third node with value 1, the linked list should b
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 8 MB  
-**Submitted:** 2026-12-28T23:51:24.205Z  
+**Runtime:** 6 ms (beats 84.32%)  
+**Memory:** 12.4 MB (beats 58.75%)  
+**Submitted:** 2026-12-28T23:51:29.850Z  
 
 ```cpp
 /**
@@ -71,7 +71,7 @@ Explanation: You are given the third node with value 1, the linked list should b
 class Solution {
 public:
     void deleteNode(ListNode* node) {
-        node = node->next;
+        node->val = node->next->val;
         node->next = node->next->next; 
     }
 };
