@@ -35,29 +35,24 @@ Explanation: The given linked list is 10 -> 5 -> 100 -> 5. Since 'k' is more tha
 **Language:** C++  
 **Runtime:** 0.16 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-29T00:42:48.374Z  
+**Submitted:** 2026-12-29T00:47:37.770Z  
 
 ```cpp
 class Solution {
   public:
     int getKthFromLast(Node* head, int k) {
         Node* temp = head;
-        Node* slow = head;
-        Node* fast = head;
         int len = 0;
         while(temp != NULL){
             temp = temp->next;
             len++;
         }
         if(k > len) return -1;
-        for (int i = 1; i <= k -1  ; i++){
-            fast = fast->next;
+        temp = head;
+        for (int i = 1; i <= len - k  ; i++){
+            temp = temp->next;
         }
-        while(fast != NULL && fast->next != NULL){
-            slow = slow->next;
-            fast = fast->next;
-        }
-        return slow->data;
+        return temp->data;
     }
 };
 ```
