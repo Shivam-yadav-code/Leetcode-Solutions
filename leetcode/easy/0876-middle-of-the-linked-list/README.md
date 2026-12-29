@@ -39,34 +39,20 @@ Explanation: Since the list has two middle nodes with values 3 and 4, we return 
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 10 MB (beats 59.85%)  
-**Submitted:** 2026-12-28T23:58:51.930Z  
+**Memory:** 10 MB (beats 22.20%)  
+**Submitted:** 2026-12-29T00:05:10.761Z  
 
 ```cpp
-/**
- * Definition for singly-linked list.
- * struct ListNode {
- *     int val;
- *     ListNode *next;
- *     ListNode() : val(0), next(nullptr) {}
- *     ListNode(int x) : val(x), next(nullptr) {}
- *     ListNode(int x, ListNode *next) : val(x), next(next) {}
- * };
- */
 class Solution {
 public:
     ListNode* middleNode(ListNode* head) {
-        ListNode* temp = head;
-        int len = 0;
-        while (temp != NULL){
-            temp = temp->next;
-            len++;
+        ListNode* slow = head;
+        ListNode* fast = head;
+        while(fast != NULL && fast->next != NULL){
+            slow = slow->next;
+            fast = fast->next->next;
         }
-        temp = head ;
-        for(int i = 1 ; i <= len/2 ; i++){
-            temp = temp->next;
-        }
-        return temp;
+        return slow;
     }
 };
 ```
